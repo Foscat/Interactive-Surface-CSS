@@ -5,7 +5,7 @@
 
 Framework-agnostic CSS for reliable hover, focus, press, selected, current, loading, disabled, outcome feedback, and motion affordances on interactive controls. Use it alone or as the interaction layer beside your existing layout and theme system.
 
-Version 1.7.3 is the current release. Existing 1.x imports, selectors, data hooks, ARIA hooks, and tokens remain supported.
+Version 1.7.4 updates developer documentation and the State Lab without changing the CSS interaction contract. Existing 1.x imports, selectors, data hooks, ARIA hooks, and tokens remain supported.
 
 The package targets Node.js 20+ for npm installs and local validation. CI proves the minimum Node 20 lane and the preferred Node 22 lane before release.
 
@@ -56,11 +56,49 @@ For a no-build page, pin the release:
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/interactive-surface-css@1.7.3/standalone-preset.css"
+  href="https://cdn.jsdelivr.net/npm/interactive-surface-css@1.7.4/standalone-preset.css"
 />
 ```
 
-The equivalent unpkg URL is `https://unpkg.com/interactive-surface-css@1.7.3/standalone-preset.css`. To follow future releases deliberately, use `https://cdn.jsdelivr.net/npm/interactive-surface-css@latest/standalone-preset.css` — unpinned opt-in.
+The equivalent unpkg URL is `https://unpkg.com/interactive-surface-css@1.7.4/standalone-preset.css`. To follow future releases deliberately, use `https://cdn.jsdelivr.net/npm/interactive-surface-css@latest/standalone-preset.css` — unpinned opt-in.
+
+### Choose the integration path
+
+Start with the smallest appropriate entry point. Do not combine the complete
+standalone bundle with the UI Style Kit bridge and state core.
+
+| Situation | Recommended entry point |
+| --- | --- |
+| No existing theme | `interactive-surface-css/standalone-preset.css` |
+| UI Style Kit owns paint | UI visual CSS, theme bridge, then `interactive-surface-css/state-core.css` |
+| Your own design system owns paint and geometry | `interactive-surface-css/state-core.css` |
+
+For new STE interfaces, use the attribute-based variant and level convention:
+
+```html
+<button
+  class="interactive-surface"
+  data-surface-variant="primary"
+  data-surface-level="2"
+  type="button"
+>
+  Save changes
+</button>
+```
+
+The class-based variants are still supported. Prefer native buttons and links;
+do not use a styled div as an action. Start with a semantic variant and use
+level 1–3 only when emphasis is needed. Add token overrides only when the
+documented defaults do not meet a demonstrated requirement.
+
+For busy and feedback states, update `aria-busy` and
+`data-surface-feedback` after the real operation changes state. CSS does not
+execute, cancel, or disable application actions. Use native `disabled` where
+appropriate and report outcomes in a visible status region. Clear temporary
+feedback on reset or before the next operation.
+
+Use the demo's **Quick integration** section for copyable import and control
+recipes before exploring the advanced state lab.
 
 ## Semantic recipes
 
@@ -127,6 +165,29 @@ Prefer native elements, then reflect persistent application state through ARIA:
 
 Native `disabled` is preferred because the browser suppresses focus and activation. CSS can only communicate disabled-looking state: consumers must suppress activation for `aria-disabled="true"` and `.is-disabled` controls in their event handling.
 
+### State recipes and troubleshooting
+
+Use native HTML and the canonical state hooks before writing local CSS.
+
+| Need | Hook | Application responsibility |
+| --- | --- | --- |
+| Toggle action | `aria-pressed="true"` | Update the pressed value on activation. |
+| Active navigation | `aria-current="page"` | Set it on the current destination only. |
+| In-flight request | `aria-busy="true"` | Prevent duplicate submission and announce progress. |
+| Completed request | `data-surface-feedback="success"` | Apply only after success; announce and clear feedback. |
+| Failed request | `data-surface-feedback="error"` | Explain the error and allow appropriate recovery. |
+| Unavailable action | native `disabled` | Set when the action cannot run. |
+
+If paint looks wrong, verify that only the intended standalone or
+bridge-plus-core integration is loaded. If the interaction is missing,
+check the base class, state attribute and computed interaction tokens.
+If a positioned control shifts unexpectedly, check application-owned layout
+and transform declarations. For a keyboard or reduced-motion issue, reproduce
+the behavior in the state lab before adding an override.
+
+The existing `interactive-surface-css/manifest.json` is the machine-readable
+source for entry points, selectors, state hooks, precedence and public tokens.
+
 ## Entry points
 
 | Import                                                      | Presentation                                                                            | Best for                                                    |
@@ -136,7 +197,7 @@ Native `disabled` is preferred because the browser suppresses focus and activati
 | `import "interactive-surface-css/interactive-surface.css";` | Complete standalone compatibility bundle                                                | Existing direct-CSS 1.x consumers                           |
 | `import "interactive-surface-css";`                         | JavaScript entry that imports the complete compatibility bundle                         | Existing bundlers configured for CSS imports                |
 
-`standalone-preset.css` and `interactive-surface.css` are generated from the same authored modules and are behaviorally equivalent in 1.7.3. The compatibility paths remain stable; no 1.x migration is required.
+`standalone-preset.css` and `interactive-surface.css` are generated from the same authored modules and are behaviorally equivalent in 1.7.4. The compatibility paths remain stable; no 1.x migration is required.
 
 The package `main` and `module` fields preserve the CommonJS and ESM entries; both load `interactive-surface.css`. The `style`, `unpkg`, and `jsdelivr` fields also resolve to that complete compatibility bundle.
 

@@ -471,6 +471,27 @@
     }
   });
 
+  // Copy integration recipes; keep the text selectable when clipboard access is denied.
+  document.querySelectorAll("[data-quick-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const source = document.getElementById(button.dataset.quickCopy);
+      if (!source) return;
+      try {
+        await navigator.clipboard.writeText(source.textContent);
+        setStatus("Integration recipe copied.", { tone: "success" });
+      } catch (_error) {
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        setStatus("Recipe selected. Copy it using your browser.", {
+          tone: "error",
+        });
+      }
+    });
+  });
+
   tokenCssCopy?.addEventListener("click", async () => {
     try {
       if (

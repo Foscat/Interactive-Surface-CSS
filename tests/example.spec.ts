@@ -170,6 +170,7 @@ test.describe("state-first example page", () => {
       .locator("main > section")
       .evaluateAll((sections) => sections.map((section) => section.id));
     expect(sectionOrder).toEqual([
+      "quick-integration",
       "ecosystem-ownership",
       "state-lab",
       "accessibility-guidance",
@@ -191,6 +192,34 @@ test.describe("state-first example page", () => {
     await expect(
       page.locator("#readme-reference #readmeContent"),
     ).toContainText("Interactive Surface CSS");
+  });
+
+  test("copies quick integration recipes and offers a selectable fallback", async ({
+    page,
+  }) => {
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          writeText: async () => {
+            throw new Error("Clipboard unavailable");
+          },
+        },
+      });
+    });
+    await page.getByRole("button", { name: "Copy ecosystem imports" }).click();
+    await expect(page.getByRole("status")).toHaveText(
+      "Recipe selected. Copy it using your browser.",
+    );
+    expect(await page.evaluate(() => window.getSelection()?.toString())).toContain(
+      'import "interactive-surface-css/state-core.css";',
+    );
+    await expect(page.locator("#quick-states")).toContainText(
+      'aria-current="page"',
+    );
+    await expect(page.locator("#quick-control")).toContainText(
+      'data-surface-variant="primary"',
+    );
   });
 
   test("exposes every supported state with native, inspectable semantics", async ({

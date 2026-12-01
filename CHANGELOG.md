@@ -6,6 +6,20 @@ All notable changes to this package are documented in this file.
 
 ## Unreleased
 
+## 1.7.4 - 2026-12-01
+
+### Documentation
+
+- Added a canonical entry-point decision guide, state recipes, troubleshooting, and manifest discovery.
+
+### Fixed
+
+- Simplified the State Lab onboarding path with copyable standalone, ecosystem, control, and state recipes, including clipboard-denied recovery.
+
+### Testing
+
+- Extended demo coverage for quick-start navigation and copy behavior; retained the 1.x CSS and package API contracts.
+
 ## 1.7.3 - 2026-09-26
 
 ### Fixed
