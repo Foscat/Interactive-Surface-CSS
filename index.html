@@ -112,6 +112,64 @@
         </nav>
       </header>
 
+      <section
+        id="quick-integration"
+        class="panel"
+        aria-labelledby="quick-integration-heading"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Developer quick start</p>
+          <h2 id="quick-integration-heading">Quick integration</h2>
+          <p>
+            Choose one setup, then copy the control markup. The state lab below
+            covers the advanced behaviors.
+          </p>
+        </div>
+        <div class="markdown-body">
+          <h3>Standalone</h3>
+          <p>Use this when the package also supplies control paint.</p>
+          <pre><code id="quick-standalone">import "interactive-surface-css/standalone-preset.css";</code></pre>
+          <button
+            class="interactive-surface surface-control variant-secondary"
+            type="button"
+            data-quick-copy="quick-standalone"
+          >
+            Copy standalone import
+          </button>
+          <h3>STE ecosystem</h3>
+          <p>Use the UI theme bridge and state core instead of standalone.</p>
+          <pre><code id="quick-ecosystem">import "ui-style-kit-css/visual.css";
+import "ui-style-kit-css/interactive-surface-theme.css";
+import "interactive-surface-css/state-core.css";
+import "layout-style-css";</code></pre>
+          <button
+            class="interactive-surface surface-control variant-secondary"
+            type="button"
+            data-quick-copy="quick-ecosystem"
+          >
+            Copy ecosystem imports
+          </button>
+          <h3>Control markup</h3>
+          <pre><code id="quick-control">&lt;button class="interactive-surface"
+  data-surface-variant="primary"
+  data-surface-level="2"
+  type="button"&gt;
+  Save changes
+&lt;/button&gt;</code></pre>
+          <button
+            class="interactive-surface surface-control variant-secondary"
+            type="button"
+            data-quick-copy="quick-control"
+          >
+            Copy control markup
+          </button>
+          <p>
+            Keep application state in native or ARIA attributes. Do not load
+            both the standalone preset and the theme bridge.
+          </p>
+        </div>
+      </section>
+
       <!-- Ecosystem ownership stays explicit so consumers choose the correct layer. -->
       <section
         id="ecosystem-ownership"
@@ -663,6 +721,44 @@ For a no-build page, pin the release:
 ```
 
 The equivalent unpkg URL is `https://unpkg.com/interactive-surface-css@1.7.3/standalone-preset.css`. To follow future releases deliberately, use `https://cdn.jsdelivr.net/npm/interactive-surface-css@latest/standalone-preset.css` — unpinned opt-in.
+
+### Choose the integration path
+
+Start with the smallest appropriate entry point. Do not combine the complete
+standalone bundle with the UI Style Kit bridge and state core.
+
+| Situation | Recommended entry point |
+| --- | --- |
+| No existing theme | `interactive-surface-css/standalone-preset.css` |
+| UI Style Kit owns paint | UI visual CSS, theme bridge, then `interactive-surface-css/state-core.css` |
+| Your own design system owns paint and geometry | `interactive-surface-css/state-core.css` |
+
+For new STE interfaces, use the attribute-based variant and level convention:
+
+```html
+<button
+  class="interactive-surface"
+  data-surface-variant="primary"
+  data-surface-level="2"
+  type="button"
+>
+  Save changes
+</button>
+```
+
+The class-based variants are still supported. Prefer native buttons and links;
+do not use a styled div as an action. Start with a semantic variant and use
+level 1–3 only when emphasis is needed. Add token overrides only when the
+documented defaults do not meet a demonstrated requirement.
+
+For busy and feedback states, update `aria-busy` and
+`data-surface-feedback` after the real operation changes state. CSS does not
+execute, cancel, or disable application actions. Use native `disabled` where
+appropriate and report outcomes in a visible status region. Clear temporary
+feedback on reset or before the next operation.
+
+Use the demo's **Quick integration** section for copyable import and control
+recipes before exploring the advanced state lab.
 
 ## Semantic recipes
 
