@@ -214,6 +214,9 @@ test.describe("state-first example page", () => {
     expect(await page.evaluate(() => window.getSelection()?.toString())).toContain(
       'import "interactive-surface-css/state-core.css";',
     );
+    await expect(page.locator("#quick-states")).toContainText(
+      'aria-current="page"',
+    );
     await expect(page.locator("#quick-control")).toContainText(
       'data-surface-variant="primary"',
     );

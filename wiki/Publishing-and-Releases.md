@@ -1,6 +1,6 @@
 # Publishing and Releases
 
-Interactive Surface CSS 1.7.3 is the current release. It carries the complete 1.7.1 CSS payload forward and repairs publication through the package's OIDC trusted publisher without changing runtime CSS.
+Interactive Surface CSS 1.7.4 updates documentation and the State Lab while retaining the 1.7.3 CSS payload and trusted-publishing contract.
 
 ## Release ownership
 
@@ -13,10 +13,10 @@ The repository's intended path is:
 
 See the [npm publish workflow](https://github.com/Foscat/Interactive-Surface-CSS/blob/main/.github/workflows/npm-publish.yml) for the executable release rules.
 
-## 1.7.3 release checklist
+## 1.7.4 release checklist
 
-1. Confirm `package.json` and `package-lock.json` identify `1.7.3`.
-2. Confirm the 1.7.3 changelog entry records the preflight-safe OIDC publication order and retained 1.7.1 CSS payload.
+1. Confirm `package.json` and `package-lock.json` identify `1.7.4`.
+2. Confirm the 1.7.4 changelog records the documentation and demo changes; retain the historical 1.7.3 publication record.
 3. Confirm absolute, fixed, and sticky consumer positions win even when application CSS loads before Interactive Surface.
 4. Confirm semantic feedback, reduced motion, higher contrast, forced colors, state precedence, and focus priority remain covered.
 5. Confirm manifest, README, embedded README, wiki, changelog, and generated bundles agree on the candidate contract.
@@ -67,19 +67,19 @@ The U-I bootstrap SHA is deliberately stable: the Interactive Surface release wo
 
 ## Release identity
 
-The tag, GitHub Release, package version, lockfile version, and changelog heading must agree. The expected tag is `v1.7.3`.
+The tag, GitHub Release, package version, lockfile version, and changelog heading must agree. The expected tag is `v1.7.4`.
 
 ## Distribution verification
 
 After an approved publish, verify:
 
 - `https://registry.npmjs.org/interactive-surface-css`
-- `https://cdn.jsdelivr.net/npm/interactive-surface-css@1.7.3/interactive-surface.css`
-- `https://cdn.jsdelivr.net/npm/interactive-surface-css@1.7.3/state-core.css`
-- `https://cdn.jsdelivr.net/npm/interactive-surface-css@1.7.3/standalone-preset.css`
-- `https://unpkg.com/interactive-surface-css@1.7.3/interactive-surface.css`
-- `https://unpkg.com/interactive-surface-css@1.7.3/state-core.css`
-- `https://unpkg.com/interactive-surface-css@1.7.3/standalone-preset.css`
+- `https://cdn.jsdelivr.net/npm/interactive-surface-css@1.7.4/interactive-surface.css`
+- `https://cdn.jsdelivr.net/npm/interactive-surface-css@1.7.4/state-core.css`
+- `https://cdn.jsdelivr.net/npm/interactive-surface-css@1.7.4/standalone-preset.css`
+- `https://unpkg.com/interactive-surface-css@1.7.4/interactive-surface.css`
+- `https://unpkg.com/interactive-surface-css@1.7.4/state-core.css`
+- `https://unpkg.com/interactive-surface-css@1.7.4/standalone-preset.css`
 
 Do not treat a local pack or a successful workflow validation as proof that these live URLs are available.
 

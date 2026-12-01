@@ -5,7 +5,7 @@
     "breakingChange": "increment-schemaVersion-before-removing-or-renaming-fields"
   },
   "name": "interactive-surface-css",
-  "version": "1.7.3",
+  "version": "1.7.4",
   "entrypoints": {
     "stateCore": "./state-core.css",
     "standalonePreset": "./standalone-preset.css",
@@ -27,7 +27,11 @@
       ".dark-icon",
       ".accessibility-icon"
     ],
-    "stateClasses": [".is-active", ".is-loading", ".is-disabled"],
+    "stateClasses": [
+      ".is-active",
+      ".is-loading",
+      ".is-disabled"
+    ],
     "dataHooks": [
       {
         "name": "data-surface-variant",
@@ -69,7 +73,11 @@
     "plannedRemoval": []
   },
   "states": {
-    "sizes": ["sm", "md", "lg"],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
     "variants": [
       "primary",
       "secondary",
@@ -78,7 +86,11 @@
       "warning",
       "danger"
     ],
-    "levels": ["1", "2", "3"],
+    "levels": [
+      "1",
+      "2",
+      "3"
+    ],
     "precedence": [
       "disabled",
       "busy-loading",

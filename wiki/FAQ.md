@@ -46,9 +46,9 @@ No. Application code decides the outcome, applies `data-surface-feedback="error"
 
 In the standalone preset and compatibility bundle it supplies centered icon presentation and a 44 × 44px minimum target. A core-only consumer owns that geometry. Every icon-only control still needs an accessible name.
 
-## Is 1.7.3 published?
+## How do I verify 1.7.4 publication?
 
-Yes. Verify the registry and pinned 1.7.3 CDN URLs independently; a local pack or successful validation workflow is not publication proof.
+Check the npm registry and pinned 1.7.4 CDN URLs independently after an approved release. A local pack or successful validation workflow is not publication proof.
 
 ## What browsers are tested?
 
