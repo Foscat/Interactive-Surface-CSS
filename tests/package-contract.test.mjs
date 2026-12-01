@@ -594,6 +594,7 @@ test("the packed tarball contains only public files and resolves every export", 
     "assets/site.webmanifest",
     "demo/demo.css",
     "demo/demo.js",
+    "manifest.json",
     "standalone-preset.css",
   ]);
   for (const asset of documentAssets)
