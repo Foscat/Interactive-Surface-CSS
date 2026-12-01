@@ -62,6 +62,44 @@ For a no-build page, pin the release:
 
 The equivalent unpkg URL is `https://unpkg.com/interactive-surface-css@1.7.3/standalone-preset.css`. To follow future releases deliberately, use `https://cdn.jsdelivr.net/npm/interactive-surface-css@latest/standalone-preset.css` — unpinned opt-in.
 
+### Choose the integration path
+
+Start with the smallest appropriate entry point. Do not combine the complete
+standalone bundle with the UI Style Kit bridge and state core.
+
+| Situation | Recommended entry point |
+| --- | --- |
+| No existing theme | `interactive-surface-css/standalone-preset.css` |
+| UI Style Kit owns paint | UI visual CSS, theme bridge, then `interactive-surface-css/state-core.css` |
+| Your own design system owns paint and geometry | `interactive-surface-css/state-core.css` |
+
+For new STE interfaces, use the attribute-based variant and level convention:
+
+```html
+<button
+  class="interactive-surface"
+  data-surface-variant="primary"
+  data-surface-level="2"
+  type="button"
+>
+  Save changes
+</button>
+```
+
+The class-based variants are still supported. Prefer native buttons and links;
+do not use a styled div as an action. Start with a semantic variant and use
+level 1–3 only when emphasis is needed. Add token overrides only when the
+documented defaults do not meet a demonstrated requirement.
+
+For busy and feedback states, update `aria-busy` and
+`data-surface-feedback` after the real operation changes state. CSS does not
+execute, cancel, or disable application actions. Use native `disabled` where
+appropriate and report outcomes in a visible status region. Clear temporary
+feedback on reset or before the next operation.
+
+Use the demo's **Quick integration** section for copyable import and control
+recipes before exploring the advanced state lab.
+
 ## Semantic recipes
 
 Prefer native elements, then reflect persistent application state through ARIA:
